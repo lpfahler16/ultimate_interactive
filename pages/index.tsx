@@ -9,11 +9,22 @@ import {
   Switch,
   Group,
   Paper,
-  Title,
   Text,
+  useMantineColorScheme,
+  useComputedColorScheme,
 } from "@mantine/core";
 
 export default function Home() {
+  const { setColorScheme } = useMantineColorScheme();
+  const computedColorScheme = useComputedColorScheme("dark", {
+    getInitialValueInEffect: true,
+  });
+  const isDark = computedColorScheme === "dark";
+
+  const handleToggleTheme = () => {
+    setColorScheme(isDark ? "light" : "dark");
+  };
+
   return (
     <div>
       <Head>
@@ -22,43 +33,46 @@ export default function Home() {
         <link rel="icon" href="/favicon.ico" />
       </Head>
 
-      <main className="bg-darkest-gray min-h-screen overflow-hidden flex flex-col gap-6 justify-center items-center p-8">
-        <Group>
-          <Button variant="filled">Filled Button</Button>
-          <Button variant="outline">Outline Button</Button>
-          <Button variant="subtle">Subtle Button</Button>
-        </Group>
-
-        <TextInput
-          label="Your name"
-          placeholder="Type here..."
-          styles={{
-            label: { color: "#EDEDED" },
-          }}
-        />
-
-        <Card shadow="sm" padding="lg" radius="md" withBorder>
-          <Group justify="space-between" mb="sm">
-            <Text fw={500} c="lightest-gray">
-              Card Title
-            </Text>
-            <Badge>Accent</Badge>
+      <Paper component="main" mih="100vh" p="xl">
+        <div className="flex flex-col gap-4 items-center">
+          <Group mb="lg">
+            <Button variant="filled">Filled Button</Button>
+            <Button variant="outline">Outline Button</Button>
+            <Button variant="subtle">Subtle Button</Button>
+            <Button component={Link} href="/page2" variant="filled">
+              Go to Page 2
+            </Button>
           </Group>
-          <Text size="sm" c="lightest-gray">
-            This is a card with your custom background and text colors.
-          </Text>
-        </Card>
 
-        <Alert title="Heads up!" radius="md" w={300}>
-          This is an alert with your accent color.
-        </Alert>
+          <TextInput label="Your name" placeholder="Type here..." />
 
-        <Switch label="Toggle something" />
+          <Card shadow="sm" padding="lg" radius="md" withBorder>
+            <Group justify="space-between" mb="sm">
+              <Text fw={500}>This is a card</Text>
+              <Badge>Badge</Badge>
+            </Group>
+            <Text size="sm">
+              You can change the colors of this theme inside the theme in
+              _app.tsx
+            </Text>
+          </Card>
 
-        <Paper shadow="md" radius="lg" p="md" w={300}>
-          <Text c="lightest-gray">Paper block with gray background</Text>
-        </Paper>
-      </main>
+          <Alert title="Heads up!" radius="md" w={300}>
+            This is an alert with your accent color.
+          </Alert>
+
+          <Switch
+            label={`Switch to ${isDark ? "light" : "dark"} mode`}
+            checked={isDark}
+            onChange={handleToggleTheme}
+            aria-label="Toggle color scheme"
+          />
+
+          <Paper shadow="md" radius="lg" p="md" w={300}>
+            <Text>Paper block with gray background</Text>
+          </Paper>
+        </div>
+      </Paper>
     </div>
   );
 }

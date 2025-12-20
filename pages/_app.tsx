@@ -24,37 +24,56 @@ export default function App({ Component, pageProps }: AppProps) {
 
   const theme = createTheme({
     colors: {
-      // brand palette: accent red
-      brand: Array(10).fill("#DA0037"),
-      // optional: define your gray scale (not required if using "other")
-      dark: [
-        "#171717", // 0 darkest-gray
-        "#1c1c1c", // 1 dark-gray
-        "#1c1c1c",
-        "#1c1c1c",
-        "#444444", // 4 medium-gray
-        "#444444",
-        "#444444",
-        "#444444",
-        "#444444",
-        "#444444",
+      // Primary brand red
+      redBrand: [
+        "#ffe5ec", // 0 – very light tint
+        "#fbc2d0", // 1
+        "#f29aac", // 2
+        "#ea6f88", // 3
+        "#e24866", // 4
+        "#da0037", // 5 ← your exact main-red
+        "#c40031", // 6
+        "#ad002b", // 7
+        "#970025", // 8
+        "#82001f", // 9 – darkest
+      ],
+
+      // Neutral grayscale
+      grayDark: [
+        "#ededed", // 0 ← your lightest-gray
+        "#d6d6d6",
+        "#bfbfbf",
+        "#a8a8a8",
+        "#919191",
+        "#7a7a7a",
+        "#5f5f5f",
+        "#444444", // 7 ← your medium-gray
+        "#1c1c1c", // 8 ← your dark-gray
+        "#171717", // 9 ← your darkest-gray
       ],
     },
-    primaryColor: "brand",
 
-    // set global defaults
-    fontFamily: "Inter, sans-serif",
-    headings: { fontFamily: "Inter, sans-serif" },
+    primaryColor: "redBrand",
+    primaryShade: { light: 5, dark: 5 },
 
-    // global colors
-    black: "#171717", // deepest background
-    white: "#EDEDED", // text color
+    black: "#171717",
+    white: "#ededed",
+
+    defaultRadius: "md",
+
+    components: {
+      Button: {
+        defaultProps: {
+          color: "redBrand",
+        },
+      },
+    },
   });
 
   return pageLoading ? (
     <Loading />
   ) : (
-    <MantineProvider theme={theme}>
+    <MantineProvider theme={theme} defaultColorScheme="dark">
       <Component {...pageProps} />
     </MantineProvider>
   );
